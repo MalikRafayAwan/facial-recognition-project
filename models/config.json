@@ -1,0 +1,17 @@
+{
+    "architecture": "ImprovedNet",
+    "embedding_size": 128,
+    "image_height": 62,
+    "image_width": 47,
+    "channels": 3,
+    "color_mode": "RGB",
+    "pixel_range": [
+        0,
+        1
+    ],
+    "margin": 0.2,
+    "distance": "euclidean",
+    "threshold": 0.9943403005599976,
+    "validation_accuracy": 0.8786008230452675,
+    "auc": 0.9487808430286712
+}
