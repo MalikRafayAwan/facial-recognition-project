@@ -1,0 +1,9 @@
+{
+    "verification_accuracy": 83.93,
+    "auc": 0.9383,
+    "verification_threshold": 0.9943403005599976,
+    "identification_threshold": 0.319911926984787,
+    "identification_accuracy": 25.4,
+    "known_accuracy": 6.47,
+    "unknown_detection": 100.0
+}
