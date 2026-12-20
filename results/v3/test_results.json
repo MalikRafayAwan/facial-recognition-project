@@ -1,0 +1,17 @@
+{
+    "pairs": 504,
+    "verification_accuracy_pct": 84.72,
+    "auc": 0.9266,
+    "verification_threshold": 1.2150232791900635,
+    "identification_threshold": 0.6633763313293457,
+    "known_people": 201,
+    "unknown_people": 51,
+    "top1_before_rejection_pct": 41.79,
+    "known_correct": 32,
+    "known_rejected": 168,
+    "unknown_falsely_accepted": 2,
+    "known_accuracy_pct": 15.92,
+    "unknown_detection_pct": 96.08,
+    "balanced_accuracy_pct": 56.0,
+    "identification_accuracy_pct": 32.14
+}

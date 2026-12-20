@@ -1,0 +1,24 @@
+{
+    "architecture": "FaceNetV3",
+    "num_classes": 1176,
+    "embedding_size": 128,
+    "image_height": 62,
+    "image_width": 47,
+    "channels": 3,
+    "color_mode": "RGB",
+    "pixel_range": [
+        0,
+        1
+    ],
+    "margin": 0.2,
+    "distance": "euclidean",
+    "threshold": 1.2150232791900635,
+    "verification_accuracy": 0.8670634920634921,
+    "auc": 0.9389172335600908,
+    "identification_accuracy_percent": 41.29353233830846,
+    "best_epoch": 56,
+    "identification_threshold": 0.6633763313293457,
+    "known_accuracy": 0.16417910447761194,
+    "unknown_detection": 1.0,
+    "balanced_accuracy": 0.582089552238806
+}
