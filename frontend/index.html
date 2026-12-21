@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceLens AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-expand"></i>
+            <h2>FaceLens <span>AI</span></h2>
+        </div>
+
+        <nav class="navigation">
+
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="image">
+                <i class="fa-solid fa-image"></i>
+                Image Recognition
+            </button>
+
+            <button class="nav-link" data-page="video">
+                <i class="fa-solid fa-video"></i>
+                Video Recognition
+            </button>
+
+            <button class="nav-link" data-page="webcam">
+                <i class="fa-solid fa-camera"></i>
+                Live Recognition
+            </button>
+
+            <button class="nav-link" data-page="enrollment">
+                <i class="fa-solid fa-user-plus"></i>
+                Enroll Person
+            </button>
+
+            <button class="nav-link" data-page="gallery">
+                <i class="fa-solid fa-users"></i>
+                Face Gallery
+            </button>
+
+        </nav>
+
+        <div class="server-status">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="serverStatus">Connecting...</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Facial Recognition System</p>
+            </div>
+
+            <button id="themeToggle" aria-label="Toggle theme">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+
+            <div class="hero">
+                <div>
+                    <h1>Intelligent Facial<br>Recognition</h1>
+                    <p>Identify and verify faces using deep learning.</p>
+
+                    <button class="primary-btn" data-target="webcam">
+                        <i class="fa-solid fa-camera"></i>
+                        Start Recognition
+                    </button>
+                </div>
+
+                <div class="scan-visual">
+                    <div class="scan-line"></div>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h2 id="totalPersons">--</h2>
+                    <p>Enrolled Persons</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-expand"></i>
+                    <h2 id="totalFaces">--</h2>
+                    <p>Detected Faces</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h2 id="modelAccuracy">--</h2>
+                    <p>Validation Accuracy</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h2 id="responseTime">--</h2>
+                    <p>Inference Time</p>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Recognition Modes</h2>
+
+            <div class="feature-grid">
+
+                <button class="feature-card" data-target="image">
+                    <i class="fa-solid fa-image"></i>
+                    <h3>Image Recognition</h3>
+                    <p>Upload and analyze an image.</p>
+                </button>
+
+                <button class="feature-card" data-target="video">
+                    <i class="fa-solid fa-video"></i>
+                    <h3>Video Recognition</h3>
+                    <p>Detect faces in video files.</p>
+                </button>
+
+                <button class="feature-card" data-target="webcam">
+                    <i class="fa-solid fa-camera"></i>
+                    <h3>Live Recognition</h3>
+                    <p>Recognize faces in real time.</p>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Image Recognition -->
+        <section id="image" class="page">
+
+            <div class="workspace">
+
+                <div class="upload-area" id="imageDropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h2>Upload an Image</h2>
+                    <p>Drag and drop or browse your files</p>
+
+                    <input type="file" id="imageInput"
+                           accept="image/*" hidden>
+
+                    <button class="primary-btn" id="browseImage">
+                        Choose Image
+                    </button>
+                </div>
+
+                <div class="media-container" id="imageContainer" hidden>
+                    <img id="imagePreview" alt="Uploaded image">
+                    <canvas id="imageCanvas"></canvas>
+                </div>
+
+                <div class="controls">
+                    <button class="primary-btn" id="recognizeImage">
+                        Analyze Image
+                    </button>
+
+                    <button class="secondary-btn" id="clearImage">
+                        Clear
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="results-panel">
+                <h2>Recognition Results</h2>
+                <div id="imageResults">
+                    Upload an image to view results.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Video Recognition -->
+        <section id="video" class="page">
+
+            <div class="workspace">
+
+                <div class="upload-area">
+                    <i class="fa-solid fa-film"></i>
+                    <h2>Upload a Video</h2>
+
+                    <input type="file" id="videoInput"
+                           accept="video/*" hidden>
+
+                    <button class="primary-btn" id="browseVideo">
+                        Choose Video
+                    </button>
+                </div>
+
+                <div class="media-container">
+                    <video id="videoPreview" controls></video>
+                    <canvas id="videoCanvas"></canvas>
+                </div>
+
+                <button class="primary-btn" id="recognizeVideo">
+                    Analyze Video
+                </button>
+
+                <progress id="videoProgress" max="100"
+                          value="0" hidden></progress>
+
+            </div>
+
+            <div class="results-panel">
+                <h2>Video Results</h2>
+                <div id="videoResults"></div>
+            </div>
+
+        </section>
+
+        <!-- Live Webcam -->
+        <section id="webcam" class="page">
+
+            <div class="workspace">
+
+                <div class="camera-container">
+                    <video id="webcamFeed" autoplay muted playsinline></video>
+                    <canvas id="webcamCanvas"></canvas>
+                </div>
+
+                <div class="controls">
+
+                    <button class="primary-btn" id="startCamera">
+                        <i class="fa-solid fa-play"></i>
+                        Start Camera
+                    </button>
+
+                    <button class="danger-btn" id="stopCamera">
+                        <i class="fa-solid fa-stop"></i>
+                        Stop Camera
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="results-panel">
+                <h2>Live Recognition Results</h2>
+                <div id="webcamResults"></div>
+            </div>
+
+        </section>
+
+        <!-- Person Enrollment -->
+        <section id="enrollment" class="page">
+
+            <div class="form-card">
+
+                <h2>Enroll a New Person</h2>
+                <p>Add a consenting person to your face gallery.</p>
+
+                <form id="enrollmentForm">
+
+                    <label for="personName">Full Name</label>
+
+                    <input type="text" id="personName"
+                           placeholder="Enter person name" required>
+
+                    <label for="personImage">Face Image</label>
+
+                    <input type="file" id="personImage"
+                           accept="image/*" required>
+
+                    <img id="enrollmentPreview"
+                         alt="Face preview" hidden>
+
+                    <button type="submit" class="primary-btn">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Enroll Person
+                    </button>
+
+                </form>
+
+                <div id="enrollmentResult"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Face Gallery -->
+        <section id="gallery" class="page">
+
+            <div class="gallery-header">
+
+                <input type="search" id="searchPerson"
+                       placeholder="Search enrolled persons...">
+
+                <button class="secondary-btn" id="refreshGallery">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Notifications -->
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
