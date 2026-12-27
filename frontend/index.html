@@ -1,331 +1,277 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FaceLens AI</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceLens AI</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-
-        <div class="logo">
-            <i class="fa-solid fa-expand"></i>
-            <h2>FaceLens <span>AI</span></h2>
+  <aside class="sidebar" id="sidebar">
+    <button class="brand" data-target="dashboard" aria-label="FaceLens AI dashboard"><img src="logo.svg" alt=""><span>FaceLens <em>AI</em></span></button>
+    <nav aria-label="Workspace">
+      <h2>Workspace</h2>
+      <button class="nav-link" data-page="dashboard" title="Dashboard"><svg class="icon" aria-hidden="true"><use href="icons.svg#layout-dashboard"/></svg><span>Dashboard</span></button>
+      <button class="nav-link" data-page="image" title="Image Recognition"><svg class="icon" aria-hidden="true"><use href="icons.svg#image"/></svg><span>Image Recognition</span></button>
+      <button class="nav-link" data-page="video" title="Video Recognition"><svg class="icon" aria-hidden="true"><use href="icons.svg#video"/></svg><span>Video Recognition</span></button>
+      <button class="nav-link" data-page="webcam" title="Live Recognition"><svg class="icon" aria-hidden="true"><use href="icons.svg#scan-face"/></svg><span>Live Recognition</span></button>
+      <h2>Management</h2>
+      <button class="nav-link" data-page="enrollment" title="Enroll Person"><svg class="icon" aria-hidden="true"><use href="icons.svg#user-round-plus"/></svg><span>Enroll Person</span></button>
+      <button class="nav-link" data-page="gallery" title="Face Gallery"><svg class="icon" aria-hidden="true"><use href="icons.svg#users-round"/></svg><span>Face Gallery</span></button>
+    </nav>
+    <div class="sidebar-base">
+      <div class="engine">
+        <span class="chip"><svg class="icon" aria-hidden="true"><use href="icons.svg#cpu"/></svg></span>
+        <div><b id="modelName">FaceNet V3</b><small id="modelInfo">Local model</small></div>
+      </div>
+      <button id="help"><svg class="icon" aria-hidden="true"><use href="icons.svg#circle-question-mark"/></svg><span>Help &amp; shortcuts</span></button>
+    </div>
+  </aside>
+  <button aria-label="Close menu" class="scrim" id="closeMenu" hidden></button>
+  <main>
+    <header>
+      <button class="tool" id="menuToggle" title="Toggle navigation" aria-controls="sidebar" aria-label="Toggle navigation"><svg class="icon" aria-hidden="true"><use href="icons.svg#panel-left"/></svg></button>
+      <button class="mobile-brand" data-target="dashboard" aria-label="FaceLens AI dashboard">
+        <img src="logo.svg" alt=""><span>FaceLens <em>AI</em></span>
+      </button>
+      <h1 id="pageTitle" tabindex="-1" aria-live="polite">Dashboard</h1>
+      <div class="status"><span id="statusDot"></span><span id="serverStatus">Connecting</span></div>
+      <div class="tools">
+        <button class="tool" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#moon"/></svg></button>
+        <button class="tool" id="fullscreen" aria-label="Enter full screen" title="Enter full screen"><svg class="icon" aria-hidden="true"><use href="icons.svg#focus"/></svg></button>
+      </div>
+    </header>
+    <div class="content">
+      <section class="page" id="dashboard">
+        <div class="hero">
+          <div class="mesh" aria-hidden="true"><div class="reticle"><i></i></div></div>
+          <div class="hero-copy">
+            <div class="eyebrow"><i></i>AI VISION SYSTEM</div>
+            <h2>Facial <span>Recognition</span></h2>
+            <p>Identify faces in images, videos, and live camera feeds.</p>
+            <div class="controls">
+              <button class="primary" data-target="webcam"><svg class="icon" aria-hidden="true"><use href="icons.svg#scan-face"/></svg>Start live scan</button>
+              <button class="secondary" data-target="enrollment"><svg class="icon" aria-hidden="true"><use href="icons.svg#user-round-plus"/></svg>Enroll person</button>
+            </div>
+          </div>
         </div>
-
-        <nav class="navigation">
-
-            <button class="nav-link active" data-page="dashboard">
-                <i class="fa-solid fa-table-columns"></i>
-                Dashboard
-            </button>
-
-            <button class="nav-link" data-page="image">
-                <i class="fa-solid fa-image"></i>
-                Image Recognition
-            </button>
-
-            <button class="nav-link" data-page="video">
-                <i class="fa-solid fa-video"></i>
-                Video Recognition
-            </button>
-
-            <button class="nav-link" data-page="webcam">
-                <i class="fa-solid fa-camera"></i>
-                Live Recognition
-            </button>
-
-            <button class="nav-link" data-page="enrollment">
-                <i class="fa-solid fa-user-plus"></i>
-                Enroll Person
-            </button>
-
-            <button class="nav-link" data-page="gallery">
-                <i class="fa-solid fa-users"></i>
-                Face Gallery
-            </button>
-
-        </nav>
-
-        <div class="server-status">
-            <span id="statusDot" class="status-dot"></span>
-            <span id="serverStatus">Connecting...</span>
+        <div class="metrics">
+          <div class="metric" title="People saved in the face gallery"><div class="metric-label"><svg class="icon" aria-hidden="true"><use href="icons.svg#users-round"/></svg>Enrolled people</div><strong id="totalPersons">—</strong><div class="ribbon" aria-hidden="true"></div></div>
+          <div class="metric" id="faceMetric" title="Number of faces in the latest scan"><div class="metric-label"><svg class="icon" aria-hidden="true"><use href="icons.svg#scan-face"/></svg><span id="faceMetricLabel">Faces detected</span></div><strong id="totalFaces">0</strong><div class="ribbon" aria-hidden="true"></div></div>
+          <div class="metric" title="Model verification score for pairs of faces"><div class="metric-label"><svg class="icon" aria-hidden="true"><use href="icons.svg#focus"/></svg>Verification accuracy</div><strong id="modelAccuracy">—</strong><div class="ribbon" aria-hidden="true"></div></div>
+          <div class="metric" title="Processing time of the latest scan"><div class="metric-label"><svg class="icon" aria-hidden="true"><use href="icons.svg#zap"/></svg>Inference time</div><strong id="responseTime">—</strong><div class="ribbon" aria-hidden="true"></div></div>
         </div>
+        <div class="section-head"><h2>Recognition modes</h2></div>
+        <div class="modes">
+          <button class="mode image" data-target="image">
+            <img src="image.svg" alt=""><span class="go"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></span>
+            <b>Image Recognition</b><span>Analyze a single photo</span>
+          </button>
+          <button class="mode video" data-target="video">
+            <img src="video.svg" alt=""><span class="go"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></span>
+            <b>Video Recognition</b><span>Scan a recorded video</span>
+          </button>
+          <button class="mode webcam" data-target="webcam">
+            <img src="webcam.svg" alt=""><span class="go"><svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></span>
+            <b>Live Recognition</b><span>Identify faces in real time</span>
+          </button>
+        </div>
+      </section>
+      <section class="page studio image" id="image">
+        <div class="panel workspace">
+          <div class="upload-area" id="imageDropzone">
+            <img class="art" alt="" src="image.svg">
+            <h2>Upload an image</h2>
+            <p>Drop a photo here or browse your files. Up to 10 MB.</p>
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <button class="primary" id="browseImage"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>Choose image</button>
+          </div>
+          <div class="media-container" id="imageContainer" hidden>
+            <img id="imagePreview" alt="Selected photo">
+            <canvas id="imageCanvas"></canvas>
+          </div>
+          <div class="controls" hidden>
+            <button class="primary" id="recognizeImage">Analyze image</button>
+            <button class="secondary" id="clearImage">Clear</button>
+          </div>
 
-    </aside>
+        </div>
+        <div class="panel results-panel">
+          <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#activity"/></svg>Recognition results</h2>
+          <div id="imageResults" class="results" aria-live="polite">Analyze an image to see matches.</div>
+          <button class="link" data-target="gallery"><svg class="icon" aria-hidden="true"><use href="icons.svg#users-round"/></svg>Open gallery <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></button>
+        </div>
+      </section>
+      <section class="page studio video" id="video">
+        <div class="panel workspace">
+          <div class="upload-area" id="videoDropzone">
+            <img class="art" alt="" src="video.svg">
+            <h2>Upload a video</h2>
+            <p>Drop a video here or browse your files. Frames are scanned during playback.</p>
+            <input type="file" id="videoInput" accept="video/*" hidden>
+            <button class="primary" id="browseVideo"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>Choose video</button>
+          </div>
+          <div class="media-container" id="videoContainer" hidden>
+            <video id="videoPreview" controls playsinline></video>
+            <canvas id="videoCanvas"></canvas>
+          </div>
+          <div class="controls" hidden>
+            <button class="primary" id="recognizeVideo">Analyze video</button>
+            <button class="secondary" id="clearVideo">Clear</button>
+          </div>
+          <progress id="videoProgress" aria-label="Playback progress" max="100" value="0" hidden></progress>
+        </div>
+        <div class="panel results-panel">
+          <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#activity"/></svg>Recognition results</h2>
+          <div id="videoResults" class="results" aria-live="polite">Analyze a video to see matches.</div>
+          <button class="link" data-target="gallery"><svg class="icon" aria-hidden="true"><use href="icons.svg#users-round"/></svg>Open gallery <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></button>
+        </div>
+      </section>
+      <section class="page studio webcam" id="webcam">
+        <div class="panel workspace">
+          <div class="upload-area" id="webcamDropzone">
+            <img class="art" alt="" src="webcam.svg">
+            <h2>Camera is off</h2>
+            <p>Allow camera access when prompted. Live frames are processed locally.</p>
+            <button class="primary" id="startCamera"><svg class="icon" aria-hidden="true"><use href="icons.svg#camera"/></svg>Start camera</button>
+          </div>
+          <div class="media-container" id="webcamContainer" hidden>
+            <video id="webcamFeed" autoplay muted playsinline></video>
+            <canvas id="webcamCanvas"></canvas>
+          </div>
+          <div class="controls" hidden>
+            <button class="danger" id="stopCamera"><svg class="icon" aria-hidden="true"><use href="icons.svg#square"/></svg>Stop camera</button>
+          </div>
 
-    <!-- Main Content -->
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h1 id="pageTitle">Dashboard</h1>
-                <p>Facial Recognition System</p>
-            </div>
-
-            <button id="themeToggle" aria-label="Toggle theme">
-                <i class="fa-solid fa-sun"></i>
+        </div>
+        <div class="panel results-panel">
+          <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#activity"/></svg>Recognition results</h2>
+          <div class="live-summary" id="liveSummary" hidden>
+            <div title="Faces in the current frame">Faces now<b id="liveCount">—</b></div>
+            <div title="Most faces seen together in this camera session">Peak<b id="livePeak">—</b></div>
+            <div>Response<b id="liveTime">—</b></div>
+            <div id="limitCell" hidden>Threshold<b id="liveLimit"></b></div>
+          </div>
+          <div id="webcamResults" class="results"></div>
+          <p id="liveMessage" role="status">Start the camera to see live matches.</p>
+          <div id="galleryHint" hidden>
+            <p>Enroll a person to see distance and match confidence.</p>
+            <button class="secondary" data-target="enrollment"><svg class="icon" aria-hidden="true"><use href="icons.svg#user-round-plus"/></svg>Enroll person</button>
+          </div>
+          <details class="live-help" id="liveHelp" hidden>
+            <summary>How to read the scores</summary>
+            <p>Lower distance means a closer match. A face above the distance threshold is marked Unknown.</p>
+            <p id="confidenceSource"></p>
+          </details>
+          <button class="link" data-target="gallery"><svg class="icon" aria-hidden="true"><use href="icons.svg#users-round"/></svg>Open gallery <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></button>
+        </div>
+      </section>
+      <section class="page" id="enrollment">
+        <form class="panel" id="enrollmentForm">
+          <h2>Add photos to your gallery</h2>
+          <p>Upload photos or use the camera with the person’s permission.</p>
+          <p class="legacy-enrollment">For multiple photos, <a href="http://127.0.0.1:8003/app/#enrollment">open the updated enrollment form</a>.</p>
+          <label for="personName">Full name</label>
+          <input type="text" required id="personName" placeholder="Enter a name" maxlength="80">
+          <label for="personImage">Face photos</label>
+          <div id="photoSources">
+            <label class="upload-area picker" id="enrollDropzone">
+              <input type="file" id="personImage" accept="image/*" multiple>
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>
+              <b id="pickText">Choose photos or drop here</b>
+              <small>One face per photo · 10 MB each</small>
+            </label>
+            <button type="button" id="startBurst" aria-describedby="burstHint">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#camera"/></svg>
+              <b>Capture 10 photos</b>
+              <small id="burstHint">Live camera · 3-second countdown</small>
             </button>
-        </header>
-
-        <!-- Dashboard -->
-        <section id="dashboard" class="page active">
-
-            <div class="hero">
-                <div>
-                    <h1>Intelligent Facial<br>Recognition</h1>
-                    <p>Identify and verify faces using deep learning.</p>
-
-                    <button class="primary-btn" data-target="webcam">
-                        <i class="fa-solid fa-camera"></i>
-                        Start Recognition
-                    </button>
-                </div>
-
-                <div class="scan-visual">
-                    <div class="scan-line"></div>
-                    <i class="fa-solid fa-user"></i>
-                </div>
+          </div>
+          <div id="burstPanel" hidden>
+            <video id="burstPreview" playsinline muted aria-label="Live camera preview"></video>
+            <strong id="burstCountdown" aria-hidden="true"></strong>
+            <div class="burst-bar">
+              <span id="burstStatus" role="status"></span>
+              <button type="button" id="cancelBurst"><svg class="icon" aria-hidden="true"><use href="icons.svg#square"/></svg>Cancel</button>
             </div>
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-users"></i>
-                    <h2 id="totalPersons">--</h2>
-                    <p>Enrolled Persons</p>
-                </div>
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-expand"></i>
-                    <h2 id="totalFaces">--</h2>
-                    <p>Detected Faces</p>
-                </div>
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-brain"></i>
-                    <h2 id="modelAccuracy">--</h2>
-                    <p>Validation Accuracy</p>
-                </div>
-
-                <div class="stat-card">
-                    <i class="fa-solid fa-bolt"></i>
-                    <h2 id="responseTime">--</h2>
-                    <p>Inference Time</p>
-                </div>
-
-            </div>
-
-            <h2 class="section-title">Recognition Modes</h2>
-
-            <div class="feature-grid">
-
-                <button class="feature-card" data-target="image">
-                    <i class="fa-solid fa-image"></i>
-                    <h3>Image Recognition</h3>
-                    <p>Upload and analyze an image.</p>
-                </button>
-
-                <button class="feature-card" data-target="video">
-                    <i class="fa-solid fa-video"></i>
-                    <h3>Video Recognition</h3>
-                    <p>Detect faces in video files.</p>
-                </button>
-
-                <button class="feature-card" data-target="webcam">
-                    <i class="fa-solid fa-camera"></i>
-                    <h3>Live Recognition</h3>
-                    <p>Recognize faces in real time.</p>
-                </button>
-
-            </div>
-
-        </section>
-
-        <!-- Image Recognition -->
-        <section id="image" class="page">
-
-            <div class="workspace">
-
-                <div class="upload-area" id="imageDropzone">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                    <h2>Upload an Image</h2>
-                    <p>Drag and drop or browse your files</p>
-
-                    <input type="file" id="imageInput"
-                           accept="image/*" hidden>
-
-                    <button class="primary-btn" id="browseImage">
-                        Choose Image
-                    </button>
-                </div>
-
-                <div class="media-container" id="imageContainer" hidden>
-                    <img id="imagePreview" alt="Uploaded image">
-                    <canvas id="imageCanvas"></canvas>
-                </div>
-
-                <div class="controls">
-                    <button class="primary-btn" id="recognizeImage">
-                        Analyze Image
-                    </button>
-
-                    <button class="secondary-btn" id="clearImage">
-                        Clear
-                    </button>
-                </div>
-
-            </div>
-
-            <div class="results-panel">
-                <h2>Recognition Results</h2>
-                <div id="imageResults">
-                    Upload an image to view results.
-                </div>
-            </div>
-
-        </section>
-
-        <!-- Video Recognition -->
-        <section id="video" class="page">
-
-            <div class="workspace">
-
-                <div class="upload-area">
-                    <i class="fa-solid fa-film"></i>
-                    <h2>Upload a Video</h2>
-
-                    <input type="file" id="videoInput"
-                           accept="video/*" hidden>
-
-                    <button class="primary-btn" id="browseVideo">
-                        Choose Video
-                    </button>
-                </div>
-
-                <div class="media-container">
-                    <video id="videoPreview" controls></video>
-                    <canvas id="videoCanvas"></canvas>
-                </div>
-
-                <button class="primary-btn" id="recognizeVideo">
-                    Analyze Video
-                </button>
-
-                <progress id="videoProgress" max="100"
-                          value="0" hidden></progress>
-
-            </div>
-
-            <div class="results-panel">
-                <h2>Video Results</h2>
-                <div id="videoResults"></div>
-            </div>
-
-        </section>
-
-        <!-- Live Webcam -->
-        <section id="webcam" class="page">
-
-            <div class="workspace">
-
-                <div class="camera-container">
-                    <video id="webcamFeed" autoplay muted playsinline></video>
-                    <canvas id="webcamCanvas"></canvas>
-                </div>
-
-                <div class="controls">
-
-                    <button class="primary-btn" id="startCamera">
-                        <i class="fa-solid fa-play"></i>
-                        Start Camera
-                    </button>
-
-                    <button class="danger-btn" id="stopCamera">
-                        <i class="fa-solid fa-stop"></i>
-                        Stop Camera
-                    </button>
-
-                </div>
-
-            </div>
-
-            <div class="results-panel">
-                <h2>Live Recognition Results</h2>
-                <div id="webcamResults"></div>
-            </div>
-
-        </section>
-
-        <!-- Person Enrollment -->
-        <section id="enrollment" class="page">
-
-            <div class="form-card">
-
-                <h2>Enroll a New Person</h2>
-                <p>Add a consenting person to your face gallery.</p>
-
-                <form id="enrollmentForm">
-
-                    <label for="personName">Full Name</label>
-
-                    <input type="text" id="personName"
-                           placeholder="Enter person name" required>
-
-                    <label for="personImage">Face Image</label>
-
-                    <input type="file" id="personImage"
-                           accept="image/*" required>
-
-                    <img id="enrollmentPreview"
-                         alt="Face preview" hidden>
-
-                    <button type="submit" class="primary-btn">
-                        <i class="fa-solid fa-user-plus"></i>
-                        Enroll Person
-                    </button>
-
-                </form>
-
-                <div id="enrollmentResult"></div>
-
-            </div>
-
-        </section>
-
-        <!-- Face Gallery -->
-        <section id="gallery" class="page">
-
-            <div class="gallery-header">
-
-                <input type="search" id="searchPerson"
-                       placeholder="Search enrolled persons...">
-
-                <button class="secondary-btn" id="refreshGallery">
-                    <i class="fa-solid fa-rotate"></i>
-                    Refresh
-                </button>
-
-            </div>
-
-            <div class="gallery-grid" id="galleryGrid"></div>
-
-        </section>
-
-    </main>
-
-    <!-- Notifications -->
-    <div id="toast" class="toast" role="status" hidden></div>
-
-    <script src="script.js"></script>
-
+            <progress id="burstProgress" value="0" max="10" aria-label="Photos captured"></progress>
+          </div>
+          <div id="burstError" role="alert"></div>
+          <div id="selectionHeader" hidden>
+            <strong id="photoSummary" role="status"></strong>
+            <button type="button" class="link" id="clearSelection">Clear all</button>
+          </div>
+          <ol id="enrollmentPhotos" aria-label="Selected photos"></ol>
+          <template id="enrollPhoto">
+            <li class="enroll-photo">
+              <img alt="">
+              <div class="photo-info">
+                <b></b><span class="filename"></span>
+                <span class="check-result"></span>
+              </div>
+              <div class="photo-actions">
+                <button type="button" class="tool retake"><svg class="icon" aria-hidden="true"><use href="icons.svg#camera"/></svg></button>
+                <button type="button" class="secondary replace">Replace</button>
+                <input type="file" accept="image/*" hidden>
+                <button type="button" class="tool remove"><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button>
+              </div>
+            </li>
+          </template>
+          <div class="controls"><button type="submit" class="primary" id="saveEnrollment" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#user-round-plus"/></svg><span id="saveLabel">Enroll person</span></button>
+          <button type="button" data-target="gallery" class="secondary">View gallery</button></div>
+          <div id="enrollmentResult" role="status"></div>
+        </form>
+        <aside class="panel tips">
+          <img src="face-mesh.png" alt="">
+          <h2>Photo tips</h2>
+          <p>Center the face in even light. Keep the eyes visible and avoid heavy filters.</p>
+          <p>Use the exact same name to add more photos to an existing profile.</p>
+          <div><svg class="icon" aria-hidden="true"><use href="icons.svg#shield-check"/></svg>Photos stay on this device.</div>
+        </aside>
+      </section>
+      <section class="page" id="gallery">
+        <p id="legacyServer" hidden>This server uses an older recognition index. <a href="http://127.0.0.1:8003/app/#gallery">Open the updated gallery to manage photos</a></p>
+        <div class="gallery-header">
+          <label class="search"><svg class="icon" aria-hidden="true"><use href="icons.svg#search"/></svg><input type="search" id="searchPerson" placeholder="Search by name" aria-label="Search by name"></label>
+          <button class="secondary" id="refreshGallery" aria-label="Refresh gallery"><svg class="icon" aria-hidden="true"><use href="icons.svg#refresh-cw"/></svg><span>Refresh</span></button>
+          <button class="primary" data-target="enrollment"><svg class="icon" aria-hidden="true"><use href="icons.svg#user-round-plus"/></svg>Enroll person</button>
+        </div>
+        <div id="galleryGrid"></div>
+        <div class="panel upload-area" id="galleryEmpty" hidden>
+          <img class="art" src="image.svg" alt="">
+          <h2>Your gallery is empty</h2>
+          <p>Enroll someone to save their photos and recognize them in future scans.</p>
+          <button class="primary" data-target="enrollment"><svg class="icon" aria-hidden="true"><use href="icons.svg#user-round-plus"/></svg>Enroll first person</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="photoDialog" aria-labelledby="photoTitle">
+    <div class="dialog-heading"><h2 id="photoTitle">Saved photos</h2>
+    <form method="dialog"><button class="tool" aria-label="Close photos"><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button></form></div>
+    <div id="photoList"></div>
+  </dialog>
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteWarning">
+    <h2 id="deleteTitle">Delete this photo?</h2>
+    <img id="deletePreview" alt="Photo selected for deletion">
+    <strong id="deleteName"></strong>
+    <p id="deleteWarning"></p>
+    <p id="deleteError" role="alert"></p>
+    <div class="controls">
+      <button class="secondary" id="cancelDelete" autofocus>Cancel</button>
+      <button class="danger" id="confirmDelete"><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"/></svg><span id="deleteAction">Delete photo</span></button>
+    </div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="dialog-heading"><h2 id="guideTitle">Help &amp; shortcuts</h2>
+    <form method="dialog"><button class="tool" aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="icons.svg#x"/></svg></button></form></div>
+    <p>Enroll a person with their permission, then scan a photo, video, or live feed. An unknown result means no profile was close enough for a match.</p>
+    <p>Scans are processed locally. Only photos saved through enrollment are added to your gallery.</p>
+    <div id="shortcuts"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
 </body>
 </html>

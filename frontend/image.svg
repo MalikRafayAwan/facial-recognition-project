@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 100" fill="none">
+<defs>
+  <linearGradient id="glass" x2=".65" y2="1"><stop stop-color="#11c6ff" stop-opacity=".85"/><stop offset=".45" stop-color="#045bc1" stop-opacity=".86"/><stop offset="1" stop-color="#11c6ff" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="shine" x2=".3" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#88f8ff"/><stop offset="1" stop-color="#11c6ff"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<g stroke="#11c6ff" stroke-width=".8">
+  <path opacity=".45" d="M4 76 64 94 136 66M24 88 68 100 147 70M8 53 68 31 137 55M5 61 68 39 137 63"/>
+  <path d="M16 30h8m-4-4v8M119 45h8m-4-4v8M106 12h5m-2.5-2.5v5"/>
+  <circle cx="29" cy="69" r="1.4" fill="#88f8ff"/><circle cx="123" cy="66" r="1" fill="white"/>
+  <circle cx="33" cy="15" r="1" fill="#11c6ff"/><circle cx="100" cy="86" r="1.5"/>
+</g>
+<g transform="matrix(.96 -.28 0 1 25 29)" stroke="#11c6ff" fill="url(#glass)">
+  <rect width="66" height="49" rx="8" opacity=".35"/><rect x="9" y="7" width="66" height="49" rx="8" opacity=".62"/>
+  <g transform="translate(18 14)" stroke-width="2">
+    <rect width="66" height="49" rx="8" filter="url(#glow)" fill="#11c6ff" opacity=".6"/>
+    <rect width="66" height="49" rx="8" fill="#090e24"/>
+    <g stroke="url(#shine)" stroke-width="1.6" stroke-linejoin="round"><rect width="66" height="49" rx="8"/><path d="M2 42 19 24Q21 22 24 25L34 35 47 20Q49 18 52 21L65 34V42Q65 48 57 48H9Q2 48 2 42" fill="url(#shine)"/><circle cx="32" cy="14" r="5" fill="#99faff"/></g>
+  </g>
+</g></svg>
